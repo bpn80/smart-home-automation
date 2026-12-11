@@ -1,0 +1,7 @@
+flowchart LR
+ U[User action] --> D[Node-RED]
+ D -->|MQTT command| M[(Broker)]
+ M --> E[ESP32 firmware]
+ E --> R[Relay output]
+ E -->|confirmed state| M
+ M --> D

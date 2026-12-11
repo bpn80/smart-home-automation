@@ -1,0 +1,116 @@
+[
+  {
+    "id": "tab1",
+    "type": "tab",
+    "label": "Smart Home Lab",
+    "disabled": false,
+    "info": "ESP32 MQTT relay demo"
+  },
+  {
+    "id": "mqtt-broker",
+    "type": "mqtt-broker",
+    "name": "Mosquitto - configure host",
+    "broker": "192.168.1.10",
+    "port": "1883",
+    "clientid": "node-red-smart-home",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true
+  },
+  {
+    "id": "switch",
+    "type": "ui_switch",
+    "z": "tab1",
+    "name": "Lab Light command",
+    "label": "Lab Light",
+    "tooltip": "Low-voltage demonstration only",
+    "group": "group1",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "passthru": true,
+    "decouple": "false",
+    "topic": "home/lab/light/set",
+    "style": "",
+    "onvalue": "ON",
+    "onvalueType": "str",
+    "offvalue": "OFF",
+    "offvalueType": "str",
+    "x": 180,
+    "y": 120,
+    "wires": [
+      [
+        "mqtt-out"
+      ]
+    ]
+  },
+  {
+    "id": "mqtt-out",
+    "type": "mqtt out",
+    "z": "tab1",
+    "name": "Publish command",
+    "topic": "home/lab/light/set",
+    "qos": "1",
+    "retain": "false",
+    "broker": "mqtt-broker",
+    "x": 450,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "mqtt-in",
+    "type": "mqtt in",
+    "z": "tab1",
+    "name": "Reported state",
+    "topic": "home/lab/light/state",
+    "qos": "1",
+    "datatype": "auto",
+    "broker": "mqtt-broker",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 180,
+    "y": 220,
+    "wires": [
+      [
+        "state-text"
+      ]
+    ]
+  },
+  {
+    "id": "state-text",
+    "type": "debug",
+    "z": "tab1",
+    "name": "State output (Debug sidebar)",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 480,
+    "y": 220,
+    "wires": []
+  },
+  {
+    "id": "group1",
+    "type": "ui_group",
+    "name": "Control",
+    "tab": "dashboard1",
+    "order": 1,
+    "disp": true,
+    "width": "6",
+    "collapse": false
+  },
+  {
+    "id": "dashboard1",
+    "type": "ui_tab",
+    "name": "Smart Home",
+    "icon": "dashboard",
+    "disabled": false,
+    "hidden": false
+  }
+]

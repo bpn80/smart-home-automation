@@ -1,0 +1,8 @@
+flowchart TB
+ UI[Node-RED dashboard]
+ ESP[ESP32 client]
+ SIM[Python mock publisher]
+ BROKER[(Mosquitto broker)]
+ UI <-->|home/lab/light/set and state| BROKER
+ ESP <-->|home/lab/light/set and state| BROKER
+ SIM -->|home/lab/light/set| BROKER

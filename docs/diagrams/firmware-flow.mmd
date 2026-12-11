@@ -1,0 +1,15 @@
+flowchart TD
+ A([Boot]) --> B[Set relay OFF]
+ B --> C[Connect Wi-Fi]
+ C --> D{Wi-Fi connected?}
+ D -- No --> C
+ D -- Yes --> E[Connect MQTT]
+ E --> F[Subscribe to command topic]
+ F --> G[Run mqtt.loop]
+ G --> H{New command?}
+ H -- ON --> I[Set relay ON]
+ H -- OFF --> J[Set relay OFF]
+ H -- No --> G
+ I --> K[Publish confirmed state]
+ J --> K
+ K --> G

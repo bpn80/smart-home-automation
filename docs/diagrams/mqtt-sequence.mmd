@@ -1,0 +1,10 @@
+sequenceDiagram
+ participant UI as Node-RED UI
+ participant B as MQTT Broker
+ participant E as ESP32
+ participant R as Relay
+ UI->>B: Publish home/lab/light/set = ON
+ B-->>E: Deliver command
+ E->>R: Set GPIO26 active
+ E->>B: Publish home/lab/light/state = ON (retained)
+ B-->>UI: Deliver reported state
